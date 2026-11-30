@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>내 문제 소개</title>
-    <style>
+  <style>
+    /* 이 CSS는 class나 감싸는 태그 없이, 지금 있는 태그만으로 꾸민다 */
     /* 색: 교정의 초록 + 방문증 종이색 + 승인 도장 주황 */
     :root {
       --green: #1f5e4a;
@@ -19,63 +20,53 @@
       --stamp-soft: #fbebe1;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--bg); }
     body {
       max-width: 760px;
       margin: 0 auto;
-      padding: 16px 16px 64px;
+      padding: 0 18px 64px;
       font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      line-height: 1.75;
       font-size: 16px;
+      line-height: 1.75;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 1px 1px, rgba(31,94,74,.07) 1px, transparent 0) 0 0 / 18px 18px,
-        var(--bg);
+      background: var(--paper);
+      box-shadow: 0 0 0 1px var(--line);
       word-break: keep-all;
+      min-height: 100vh;
     }
 
-    /* 머리: 방문증 카드 */
-    .hero {
-      position: relative;
+    /* 맨 위: 방문증 목걸이 줄 */
+    body::before {
+      content: "";
+      display: block;
+      height: 14px;
+      margin: 0 -18px 36px;
       background: var(--green);
-      color: #fff;
-      border-radius: 20px;
-      padding: 52px 28px 28px;
-      margin: 12px 0 28px;
-      box-shadow: 0 10px 24px rgba(22,69,54,.25);
-      overflow: hidden;
+      border-bottom: 4px solid var(--stamp);
     }
-    .hero::before {            /* 방문증 목걸이 구멍 */
-      content: "";
-      position: absolute;
-      top: 16px;
-      left: 50%;
-      width: 64px;
-      height: 12px;
-      margin-left: -32px;
-      border-radius: 999px;
-      background: var(--bg);
-    }
-    .hero::after {             /* 승인 도장 모양 */
-      content: "";
-      position: absolute;
-      right: -28px;
-      bottom: -28px;
-      width: 150px;
-      height: 150px;
-      border: 6px solid rgba(255,255,255,.12);
-      border-radius: 50%;
-    }
+
+    /* 제목 */
     h1 {
-      color: #fff;
+      color: var(--green-dark);
       font-size: clamp(24px, 5.6vw, 34px);
       line-height: 1.35;
       letter-spacing: -0.02em;
-      margin: 0 0 18px;
+      margin: 0 0 20px;
     }
-    .hero p { margin: 0 0 14px; color: #d9e8e0; }
-    .hero .time {
+
+    /* 공통 상자 */
+    .box {
+      background: var(--green-soft);
+      border-left: 6px solid var(--green);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+
+    /* 문제 정의 바로 다음 줄: 10분 도장 */
+    h1 + p + p {
       display: inline-block;
+      margin: 4px 0 0;
       background: var(--stamp);
       color: #fff;
       font-weight: 700;
@@ -83,42 +74,38 @@
       padding: 6px 14px;
       transform: rotate(-1.5deg);
     }
-    .jump {
+
+    /* 바로가기 링크: 둥근 버튼 */
+    h1 + p + p + p {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 8px 0 0 !important;
-      color: transparent;      /* 링크 사이의 가운뎃점 숨김 */
-      font-size: 0;
+      margin: 22px 0 8px;
+      font-size: 0;            /* 링크 사이 가운뎃점 숨김 */
     }
-    .jump a {
+    h1 + p + p + p a {
       font-size: 15px;
+      font-weight: 700;
       color: var(--green-dark);
       background: var(--paper);
+      border: 2px solid var(--green);
       text-decoration: none;
-      font-weight: 700;
       border-radius: 999px;
-      padding: 6px 16px;
+      padding: 4px 16px;
     }
-    .jump a:hover { background: var(--stamp-soft); }
+    h1 + p + p + p a:hover { background: var(--green); color: #fff; }
 
-    /* 본문 상자 */
-    .box {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px 24px 20px;
-      margin: 18px 0;
-      box-shadow: 0 2px 0 var(--line);
-    }
+    /* 절 제목 */
     h2 {
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 21px;
       color: var(--green-dark);
-      margin: 0 0 14px;
-      scroll-margin-top: 16px;
+      margin: 44px 0 14px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--line);
+      scroll-margin-top: 12px;
     }
     h2::before {
       content: "";
@@ -131,47 +118,66 @@
     h3 {
       font-size: 17px;
       color: var(--green);
-      margin: 26px 0 10px;
-      padding-bottom: 4px;
-      border-bottom: 2px dashed var(--line);
+      margin: 28px 0 10px;
     }
+    h3::before { content: "▸ "; color: var(--stamp); }
     ul, ol { padding-left: 22px; margin: 0; }
     li { margin-bottom: 8px; }
 
-    /* 페르소나: 교직원 명찰 */
-    .persona {
-      border-left: 6px solid var(--green);
+    /* 페르소나: 명찰처럼 이어 붙인 네 줄 */
+    #persona + p,
+    #persona + p + p,
+    #persona + p + p + p,
+    #persona + p + p + p + p {
+      margin: 0;
+      padding: 10px 18px;
       background: var(--green-soft);
-      border-radius: 0 12px 12px 0;
-      padding: 14px 18px;
+      border-left: 6px solid var(--green);
+      border-radius: 0;
     }
-    .persona p { margin: 0 0 10px; }
-    .persona p:first-child {
+    #persona + p {
+      padding-top: 16px;
+      border-radius: 0 12px 0 0;
       font-size: 19px;
       font-weight: 800;
       color: var(--green-dark);
     }
-    .persona p:last-child {
-      margin: 0;
-      background: var(--paper);
-      border: 1px dashed var(--stamp);
-      border-radius: 10px;
-      padding: 10px 14px;
+    #persona + p + p + p + p {
+      padding-bottom: 16px;
+      border-radius: 0 0 12px 0;
+      color: var(--stamp);
+      font-weight: 700;
     }
 
-    /* 표 */
-    .table-wrap {
+    /* 만들 앱 */
+    #app + p {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin: 0 0 6px;
+    }
+    #app + p + p { margin: 0 0 12px; }
+    #app + p + p + p {
+      font-size: 14px;
+      color: var(--muted);
+      background: #f5f2ea;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 0;
+    }
+
+    /* 표: 좁은 화면에서는 옆으로 밀어서 본다 */
+    table {
+      display: block;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border-radius: 12px;
       border: 1px solid var(--line);
-    }
-    table {
+      border-radius: 12px;
       border-collapse: collapse;
-      width: 100%;
       font-size: 15px;
-      background: var(--paper);
+      margin: 0;
     }
+    tbody { display: table; width: 100%; border-collapse: collapse; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--line);
@@ -182,44 +188,42 @@
     th {
       background: var(--green);
       color: #fff;
-      font-weight: 700;
       white-space: nowrap;
     }
     tr:last-child td { border-bottom: 0; }
     tr:nth-child(even) td { background: #faf7ef; }
-    .journey { min-width: 600px; }
-    .journey td:first-child {
+    td:first-child { font-weight: 700; color: var(--green-dark); }
+
+    /* 여정맵 */
+    #journey + table tbody { min-width: 600px; }
+    #journey + table td:first-child {
       width: 44px;
       text-align: center;
+      font-size: 18px;
       font-weight: 800;
       color: var(--stamp);
-      font-size: 18px;
     }
-    .journey td:nth-child(3) { color: var(--muted); font-style: italic; }
-    .wide { min-width: 560px; }
-    .label td:first-child { font-weight: 700; color: var(--green-dark); white-space: nowrap; }
+    #journey + table td:nth-child(3) { color: var(--muted); font-style: italic; }
 
-    /* 기능 표의 MVP 표시 */
-    .tag-mvp, .tag-later { white-space: nowrap; width: 1%; }
-    .tag-mvp span, .tag-later span {
-      display: inline-block;
-      border-radius: 999px;
-      padding: 0 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .tag-mvp span { background: var(--stamp); color: #fff; }
-    .tag-later span { background: #ebe7dc; color: var(--muted); }
+    /* 화면 표, 접근 권한 표 */
+    h3 + table tbody { min-width: 520px; }
+    #data + p + h3 + table tbody { min-width: 0; }
+    h3 + table td:first-child { white-space: nowrap; }
+
+    /* 기능 표의 MVP 칸 */
+    #data + p + h3 + table td:nth-child(2),
+    #data + p + h3 + table th:nth-child(2) { width: 1%; white-space: nowrap; text-align: center; }
+    #data + p + h3 + table td:nth-child(2) { color: var(--stamp); font-weight: 800; }
 
     /* 해피 시나리오: 번호 도장 */
-    .steps { list-style: none; padding: 0; counter-reset: step; }
-    .steps li {
+    #scenario + ol { list-style: none; padding: 0; counter-reset: step; }
+    #scenario + ol li {
       counter-increment: step;
       position: relative;
       padding: 0 0 18px 48px;
       margin: 0;
     }
-    .steps li::before {
+    #scenario + ol li::before {
       content: counter(step);
       position: absolute;
       left: 0;
@@ -228,14 +232,14 @@
       height: 34px;
       border-radius: 50%;
       border: 2px solid var(--stamp);
+      background: var(--stamp-soft);
       color: var(--stamp);
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--stamp-soft);
     }
-    .steps li:not(:last-child)::after {
+    #scenario + ol li:not(:last-child)::after {
       content: "";
       position: absolute;
       left: 16px;
@@ -244,42 +248,26 @@
       border-left: 2px dashed var(--line);
     }
 
-    /* 만들 앱 */
-    .app p { margin: 0 0 8px; }
-    .app p:first-child {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--green-dark);
-    }
-    .app p:last-child {
-      margin: 12px 0 0;
-      font-size: 14px;
-      color: var(--muted);
-      background: #f5f2ea;
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-
-    /* MVP 체크리스트 */
-    .checklist {
+    /* 핵심 기능: 체크 칸 */
+    #mvp + ul {
       list-style: none;
       padding: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    .checklist li {
+    #mvp + ul li {
+      position: relative;
       margin: 0;
       background: var(--green-soft);
       border-radius: 12px;
       padding: 12px 14px 12px 44px;
-      position: relative;
       font-weight: 600;
     }
-    .checklist li::before {
+    #mvp + ul li::before {
       content: "";
       position: absolute;
-      left: 16px;
+      left: 17px;
       top: 50%;
       width: 8px;
       height: 14px;
@@ -289,20 +277,21 @@
       transform: rotate(45deg);
     }
 
-    .tool {
-      margin: 22px 0 0;
+    /* 맨 끝: 만드는 도구 */
+    table + p {
+      margin: 24px 0 0;
+      background: var(--green);
+      color: #fff;
       font-weight: 700;
-      color: var(--green-dark);
-      background: var(--green-soft);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 10px 16px;
     }
 
     @media (max-width: 560px) {
-      body { padding: 10px 12px 48px; font-size: 15.5px; }
-      .hero { padding: 46px 20px 22px; border-radius: 16px; }
-      .box { padding: 20px 16px 16px; }
-      .checklist { grid-template-columns: 1fr; }
+      body { padding: 0 14px 48px; font-size: 15.5px; }
+      body::before { margin: 0 -14px 28px; }
+      h2 { margin-top: 36px; }
+      #mvp + ul { grid-template-columns: 1fr; }
     }
   </style>
 </head>
