@@ -4,10 +4,311 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>내 문제 소개</title>
+    <style>
+    /* 색: 교정의 초록 + 방문증 종이색 + 승인 도장 주황 */
+    :root {
+      --green: #1f5e4a;
+      --green-dark: #164536;
+      --green-soft: #e6f0ea;
+      --paper: #fffdf8;
+      --bg: #f3efe4;
+      --ink: #26302c;
+      --muted: #66716b;
+      --line: #e2ddd0;
+      --stamp: #d9622b;
+      --stamp-soft: #fbebe1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 1px 1px, rgba(31,94,74,.07) 1px, transparent 0) 0 0 / 18px 18px,
+        var(--bg);
+      word-break: keep-all;
+    }
+
+    /* 머리: 방문증 카드 */
+    .hero {
+      position: relative;
+      background: var(--green);
+      color: #fff;
+      border-radius: 20px;
+      padding: 52px 28px 28px;
+      margin: 12px 0 28px;
+      box-shadow: 0 10px 24px rgba(22,69,54,.25);
+      overflow: hidden;
+    }
+    .hero::before {            /* 방문증 목걸이 구멍 */
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      width: 64px;
+      height: 12px;
+      margin-left: -32px;
+      border-radius: 999px;
+      background: var(--bg);
+    }
+    .hero::after {             /* 승인 도장 모양 */
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -28px;
+      width: 150px;
+      height: 150px;
+      border: 6px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+    }
+    h1 {
+      color: #fff;
+      font-size: clamp(24px, 5.6vw, 34px);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .hero p { margin: 0 0 14px; color: #d9e8e0; }
+    .hero .time {
+      display: inline-block;
+      background: var(--stamp);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 6px 14px;
+      transform: rotate(-1.5deg);
+    }
+    .jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 0 !important;
+      color: transparent;      /* 링크 사이의 가운뎃점 숨김 */
+      font-size: 0;
+    }
+    .jump a {
+      font-size: 15px;
+      color: var(--green-dark);
+      background: var(--paper);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 6px 16px;
+    }
+    .jump a:hover { background: var(--stamp-soft); }
+
+    /* 본문 상자 */
+    .box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 24px 20px;
+      margin: 18px 0;
+      box-shadow: 0 2px 0 var(--line);
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      color: var(--green-dark);
+      margin: 0 0 14px;
+      scroll-margin-top: 16px;
+    }
+    h2::before {
+      content: "";
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--stamp);
+    }
+    h3 {
+      font-size: 17px;
+      color: var(--green);
+      margin: 26px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 2px dashed var(--line);
+    }
+    ul, ol { padding-left: 22px; margin: 0; }
+    li { margin-bottom: 8px; }
+
+    /* 페르소나: 교직원 명찰 */
+    .persona {
+      border-left: 6px solid var(--green);
+      background: var(--green-soft);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+    }
+    .persona p { margin: 0 0 10px; }
+    .persona p:first-child {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .persona p:last-child {
+      margin: 0;
+      background: var(--paper);
+      border: 1px dashed var(--stamp);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    /* 표 */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px;
+      background: var(--paper);
+    }
+    th, td {
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr:nth-child(even) td { background: #faf7ef; }
+    .journey { min-width: 600px; }
+    .journey td:first-child {
+      width: 44px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--stamp);
+      font-size: 18px;
+    }
+    .journey td:nth-child(3) { color: var(--muted); font-style: italic; }
+    .wide { min-width: 560px; }
+    .label td:first-child { font-weight: 700; color: var(--green-dark); white-space: nowrap; }
+
+    /* 기능 표의 MVP 표시 */
+    .tag-mvp, .tag-later { white-space: nowrap; width: 1%; }
+    .tag-mvp span, .tag-later span {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tag-mvp span { background: var(--stamp); color: #fff; }
+    .tag-later span { background: #ebe7dc; color: var(--muted); }
+
+    /* 해피 시나리오: 번호 도장 */
+    .steps { list-style: none; padding: 0; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 18px 48px;
+      margin: 0;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--stamp);
+      color: var(--stamp);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--stamp-soft);
+    }
+    .steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 38px;
+      bottom: 4px;
+      border-left: 2px dashed var(--line);
+    }
+
+    /* 만들 앱 */
+    .app p { margin: 0 0 8px; }
+    .app p:first-child {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .app p:last-child {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      background: #f5f2ea;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    /* MVP 체크리스트 */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .checklist li {
+      margin: 0;
+      background: var(--green-soft);
+      border-radius: 12px;
+      padding: 12px 14px 12px 44px;
+      position: relative;
+      font-weight: 600;
+    }
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      width: 8px;
+      height: 14px;
+      margin-top: -9px;
+      border: solid var(--green);
+      border-width: 0 3px 3px 0;
+      transform: rotate(45deg);
+    }
+
+    .tool {
+      margin: 22px 0 0;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 10px 12px 48px; font-size: 15.5px; }
+      .hero { padding: 46px 20px 22px; border-radius: 16px; }
+      .box { padding: 20px 16px 16px; }
+      .checklist { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <h1>[학교 행정] 학교 사전 예약 방문제 신청·관리 웹앱</h1>
-  <p>담임교사는 학부모와 외부인이 학교에 오기 전에 방문 예약을 받는 상황에서, 예약 창구가 담임에게 직접 보내는 문자나 전화뿐이고 받은 내용을 학교 공유 구글 시트에 손으로 다시 옮겨 적어야 보안관에게 전달되는 구조로 인해, 담임은 수업 중에 온 연락에 답하느라 수업 흐름이 끊기고 방문 목적과 인원을 다시 묻고 같은 내용을 두 번 쓰다가 입력을 미루거나 잊거나 틀리게 적는 어려움을 겪고, 보안관은 날짜별로 정리되지 않은 시트에서 그날 방문자를 찾다가 명단에 없으면 수업 중인 담임에게 전화해야 하며, 그동안 방문자는 정문에서 기다리는 어려움을 겪을 것이다.</p>
+  <p class="box">담임교사는 학부모와 외부인이 학교에 오기 전에 방문 예약을 받는 상황에서, 예약 창구가 담임에게 직접 보내는 문자나 전화뿐이고 받은 내용을 학교 공유 구글 시트에 손으로 다시 옮겨 적어야 보안관에게 전달되는 구조로 인해, 담임은 수업 중에 온 연락에 답하느라 수업 흐름이 끊기고 방문 목적과 인원을 다시 묻고 같은 내용을 두 번 쓰다가 입력을 미루거나 잊거나 틀리게 적는 어려움을 겪고, 보안관은 날짜별로 정리되지 않은 시트에서 그날 방문자를 찾다가 명단에 없으면 수업 중인 담임에게 전화해야 하며, 그동안 방문자는 정문에서 기다리는 어려움을 겪을 것이다.</p>
   <p>지금은 한 번에 10분 걸린다.</p>
 
   <p>
@@ -23,7 +324,7 @@
   </ul>
 
   <h2 id="persona">페르소나</h2>
-  <p>이름(가짜): 이지수</p>
+  <p class="box">이름(가짜): 이지수</p>
   <p>하는 일: 현재 2학년 담임. 학부모 방문 예약을 문자·전화로 받아 학교 공유 구글 시트에 직접 올려 왔다.</p>
   <p>이 문제를 겪는 때: 화요일 3교시, 수업 중에 교탁 위 휴대전화로 "내일 오후에 학교에 들러도 될까요?"라는 학부모 문자가 온다. 쉬는 시간에 답장하며 방문 목적과 인원을 다시 묻느라 시트 입력은 퇴근 무렵으로 미루고, 그날 그대로 잊어버린다.</p>
   <p>바라는 것: 수업 중에 예약 연락에 신경 쓰지 않고, 한 번 받은 방문 예약을 다시 옮겨 적지 않아도 보안관이 그날 방문자를 알고 있는 것</p>
