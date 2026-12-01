@@ -549,25 +549,74 @@
     <textarea id="body-input" rows="4" placeholder="좋은 점, 궁금한 점, 제안을 구체적으로 적어 주세요. 서로에게 큰 도움이 됩니다."></textarea>
     <button id="feedback-button">남기기</button>
   </p>
+    <p id="message"></p>
   <ul id="feedback-list"></ul>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = 'https://scfzbjguehybjzcgzcal.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ksq5uVHhl1_BQ0iKGkXWbQ_UfREEeYp';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
     const nicknameInput = document.getElementById('nickname-input');
     const bodyInput = document.getElementById('body-input');
     const feedbackButton = document.getElementById('feedback-button');
     const feedbackList = document.getElementById('feedback-list');
+    const message = document.getElementById('message');
 
-    function showFeedback(nickname, body) {
+    function showFeedback(nickname, body, id) {
       const item = document.createElement('li');
-      item.textContent = nickname + ': ' + body;
+      item.textContent = nickname + ': ' + body + ' ';
+      const deleteButton = document.createElement('button');
+      deleteButton.textContent = '지우기';
+      deleteButton.addEventListener('click', function () {
+        deleteFeedback(id);
+      });
+      item.appendChild(deleteButton);
       feedbackList.appendChild(item);
     }
 
-    function addFeedback() {
-      showFeedback(nicknameInput.value, bodyInput.value);
+    async function loadFeedback() {
+      const { data, error } = await supabaseClient
+        .from('feedback')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+      message.textContent = '';
+      feedbackList.textContent = '';
+      for (const feedback of data) {
+        showFeedback(feedback.nickname, feedback.body, feedback.id);
+      }
+    }
+
+    async function addFeedback() {
+      const { error } = await supabaseClient
+        .from('feedback')
+        .insert({ nickname: nicknameInput.value, body: bodyInput.value });
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
       bodyInput.value = '';
+      loadFeedback();
+    }
+
+    async function deleteFeedback(id) {
+      const { error } = await supabaseClient
+        .from('feedback')
+        .delete()
+        .eq('id', id);
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+      loadFeedback();
     }
 
     feedbackButton.addEventListener('click', addFeedback);
+    loadFeedback();
   </script>
 
 </body>
