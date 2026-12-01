@@ -331,10 +331,49 @@
     #feedback-list {
       white-space: pre-line;
     }
+    #site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      margin-bottom: 32px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #d4dae2;
+    }
+    #site-name {
+      color: inherit;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    #site-header nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    #login-status {
+      color: #5f6b7a;
+    }
+    #login-link {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background-color: #1f2a37;
+      color: white;
+      text-decoration: none;
+    }
 
   </style>
 </head>
 <body>
+    <header id="site-header">
+    <a id="site-name" href="index.html">내 문제 소개</a>
+    <nav>
+      <span id="login-status"></span>
+      <a id="login-link" href="login.html">로그인</a>
+    </nav>
+  </header>
+
   <h1>[학교 행정] 학교 사전 예약 방문제 신청·관리 웹앱</h1>
   <p class="box">담임교사는 학부모와 외부인이 학교에 오기 전에 방문 예약을 받는 상황에서, 예약 창구가 담임에게 직접 보내는 문자나 전화뿐이고 받은 내용을 학교 공유 구글 시트에 손으로 다시 옮겨 적어야 보안관에게 전달되는 구조로 인해, 담임은 수업 중에 온 연락에 답하느라 수업 흐름이 끊기고 방문 목적과 인원을 다시 묻고 같은 내용을 두 번 쓰다가 입력을 미루거나 잊거나 틀리게 적는 어려움을 겪고, 보안관은 날짜별로 정리되지 않은 시트에서 그날 방문자를 찾다가 명단에 없으면 수업 중인 담임에게 전화해야 하며, 그동안 방문자는 정문에서 기다리는 어려움을 겪을 것이다.</p>
   <p>지금은 한 번에 10분 걸린다.</p>
@@ -617,6 +656,19 @@
 
     feedbackButton.addEventListener('click', addFeedback);
     loadFeedback();
+        const loginStatus = document.getElementById('login-status');
+    const loginLink = document.getElementById('login-link');
+
+    async function showLoginStatus() {
+      const { data } = await supabaseClient.auth.getSession();
+      if (data.session) {
+        loginStatus.textContent = data.session.user.email;
+        loginLink.textContent = '내 계정';
+      }
+    }
+
+    showLoginStatus();
+
   </script>
 
 </body>
